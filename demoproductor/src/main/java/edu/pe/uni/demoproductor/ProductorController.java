@@ -24,4 +24,17 @@ public class ProductorController {
         System.out.println(">>> Mensaje enviado correctamente a Cola P2P");
         return entity;
     }
+
+  @Autowired
+    @Qualifier("topicJmsTemplate")
+    private JmsTemplate topicJmsTemplate; // Usa el configurado para Publish/Subscribe
+    
+    @PostMapping("/enviaratopic")
+    public Map<String, Object> enviarMensajeATopic(@RequestBody Map<String, Object> entity) {
+        ObjectMapper om = new ObjectMapper();
+        String json = om.writeValueAsString(entity);
+        topicJmsTemplate.convertAndSend("topic.demo", json);
+        System.out.println(">>> Mensaje enviado correctamente a Topic Pub/Sub");
+        return entity;
+    }
 }

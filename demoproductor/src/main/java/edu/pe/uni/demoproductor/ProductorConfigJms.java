@@ -18,5 +18,11 @@ public class ProductorConfigJms {
         return template;
     }
 
-    
+    // 2. JmsTemplate específico para Publish/Subscribe (Topics)
+    @Bean("topicJmsTemplate")
+    public JmsTemplate topicJmsTemplate(ConnectionFactory connectionFactory) {
+        JmsTemplate template = new JmsTemplate(connectionFactory);
+        template.setPubSubDomain(true);
+        return template;
+    }  
 }
